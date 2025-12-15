@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bojidara Designer - Портфолио</title>
+    <style>
+        /* --- CSS --- */
+        :root {
+            --brand-blue: #1e2a4a;
+            --brand-gold: #c4a059;
+            --brand-bg: #f4f4f4;
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--brand-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-symbol {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--brand-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-gold);
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #000;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #777;
+        }
+
+        /* Flags styling */
+        .flags {
+            display: flex;
+            gap: 10px;
+        }
+
+        .flag {
+            width: 50px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+
+        .flag:hover {
+             transform: scale(1.1);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background-color: var(--brand-blue);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        nav a {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--brand-gold);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--brand-gold);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        /* --- PORTFOLIO HEADER --- */
+        .portfolio-intro {
+            text-align: center;
+            padding: 60px 0 40px;
+            background-color: #fff;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .portfolio-intro h1 {
+            font-family: var(--font-serif);
+            font-size: 42px;
+            color: var(--brand-blue);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .portfolio-intro p {
+            color: #777;
+            font-style: italic;
+            font-family: var(--font-serif);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- FILTER BUTTONS --- */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--brand-blue);
+            color: var(--brand-blue);
+            padding: 10px 25px;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--brand-blue);
+            color: white;
+            border-color: var(--brand-blue);
+        }
+
+        /* --- GALLERY GRID --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding-bottom: 80px;
+        }
+
+        .gallery-item {
+            position: relative;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            cursor: pointer;
+            border-bottom: 4px solid transparent;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--brand-gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .gallery-img-container {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: grayscale(20%);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .gallery-info {
+            padding: 20px;
+            text-align: center;
+            background: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery-category {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--brand-gold);
+            margin-bottom: 5px;
+            display: block;
+            font-weight: bold;
+        }
+
+        .gallery-title {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            color: var(--brand-blue);
+            margin-bottom: 0;
+        }
+
+        /* Hide items when filtering */
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        /* Animation for filtering */
+        .gallery-item.animate-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #f0f0f5;
+            padding: 60px 0 40px;
+            border-top: 4px solid var(--brand-gold);
+        }
+
+        .footer-header {
+            text-align: center;
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-header h2 {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .footer-line {
+            width: 100px;
+            height: 1px;
+            background-color: #999;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .footer-links a {
+            display: block;
+            font-family: var(--font-serif);
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-gold);
+        }
+
+        .footer-info {
+            text-align: right;
+            font-family: var(--font-serif);
+        }
+
+        .footer-info p {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-container {
+                gap: 10px;
+            }
+
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .footer-info {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo-area">
+                <img src="./images/template-3.png" border="0" width="320" height="60" alt="logo">
+            </a>
+            <div class="flags">
+                <button class="flag" onclick="changeLanguage('bg')"><img src="./images/template-3_05.png" width="45" height="45" alt="Български"></button>
+                <button class="flag" onclick="changeLanguage('en')"><img src="./images/template-3_06.png" width="45" height="45" alt="English"></button>
+            </div>
+        </div>
+    </header>
+
+   <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html" data-lang="nav_home">Начало</a></li>
+                <li><a href="portfolio.html" class="active" data-lang="nav_portfolio">Портфолио</a></li>
+                <li><a href="aboutme.html" data-lang="nav_about">За мен</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Portfolio Intro -->
+    <section class="portfolio-intro">
+        <div class="container">
+            <h1 data-lang="page_title">Избрани Проекти</h1>
+            <p data-lang="page_desc">Колекция от моята работа в областта на брандинга, илюстрацията и дигиталния дизайн.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="container">
+        <!-- Filters -->
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all" data-lang="filter_all">Всички</button>
+            <button class="filter-btn" data-filter="branding" data-lang="cat_branding">Брандинг</button>
+            <button class="filter-btn" data-filter="illustration" data-lang="cat_illustration">Илюстрация</button>
+            <button class="filter-btn" data-filter="digital" data-lang="cat_digital">Дигитален</button>
+            <button class="filter-btn" data-filter="photo" data-lang="cat_photo">Фотография</button>
+        </div>
+
+        <!-- Grid -->
+        <div class="gallery-grid">
+            <!-- Item 1 -->
+            <div class="gallery-item" data-category="branding">
+                <div class="gallery-img-container">
+                    <img src="./Projects/branding1.png" alt="Branding Project 1">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_branding">Брандинг</span>
+                    <h3 class="gallery-title" data-lang="proj_beauty">Лого на салон за красота</h3>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="gallery-item" data-category="illustration">
+                <div class="gallery-img-container">
+                    <img src="./Projects/drawing1.jpg" alt="Illustration Project 1">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_illustration">Илюстрация</span>
+                    <h3 class="gallery-title" data-lang="proj_body1">Човешко тяло първа част</h3>
+                </div>
+            </div>
+
+             <!-- Item 3 -->
+             <div class="gallery-item" data-category="digital">
+                <div class="gallery-img-container">
+                    <img src="./Projects/digital1.png" alt="Digital Project 1">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_digital">Дигитален</span>
+                    <h3 class="gallery-title" data-lang="proj_drink">Дизайн на напитка</h3>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="gallery-item" data-category="branding">
+                <div class="gallery-img-container">
+                    <img src="./Projects/branding2.png" alt="Branding Project 2">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_branding">Брандинг</span>
+                    <h3 class="gallery-title" data-lang="proj_bakery">Брандиране на пекарна</h3>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="gallery-item" data-category="illustration">
+                <div class="gallery-img-container">
+                    <img src="./Projects/drawing2.jpg" alt="Illustration Project 2">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_illustration">Илюстрация</span>
+                    <h3 class="gallery-title" data-lang="proj_body2">Човешко тяло втора част</h3>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="gallery-item" data-category="digital">
+                <div class="gallery-img-container">
+                    <img src="./Projects/digital2.png" alt="Digital Project 2">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_digital">Дигитален</span>
+                    <h3 class="gallery-title" data-lang="proj_drink2">Брандиране на напитка с интерсен фон</h3>
+                </div>
+            </div>
+
+          <!-- Item 7 -->
+            <div class="gallery-item" data-category="branding">
+                <div class="gallery-img-container">
+                    <img src="./Projects/branding3.png" alt="Branding Project 3">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_branding">Брандинг</span>
+                    <h3 class="gallery-title" data-lang="proj_cafe">Брандиране на кафене</h3>
+                </div>
+            </div>
+
+             <!-- Item 8 -->
+            <div class="gallery-item" data-category="illustration">
+                <div class="gallery-img-container">
+                    <img src="./Projects/drawing3.jpg" alt="Illustration Project 3">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_illustration">Илюстрация</span>
+                    <h3 class="gallery-title" data-lang="proj_body3">Човешко тяло трета част</h3>
+                </div>
+            </div>
+
+            <!-- Item 9 -->
+            <div class="gallery-item" data-category="digital">
+                <div class="gallery-img-container">
+                    <img src="./Projects/digital3.png" alt="Digital Project 3">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_digital">Дигитален</span>
+                    <h3 class="gallery-title" data-lang="proj_peach">"Крадецът на праскови"</h3>
+                </div>
+            </div>
+
+            <!-- Item 10 -->
+            <div class="gallery-item" data-category="branding">
+                <div class="gallery-img-container">
+                    <img src="./Projects/branding4.png" alt="Branding Project 4">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_branding">Брандинг</span>
+                    <h3 class="gallery-title" data-lang="proj_bird">Брандиране вдъхновено от птицата аратинга</h3>
+                </div>
+            </div>
+
+             <!-- Item 11 -->
+            <div class="gallery-item" data-category="photo">
+                <div class="gallery-img-container">
+                    <img src="./Projects/photo1.jpg" alt="Photo Project 1">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_photo">Фотография</span>
+                    <h3 class="gallery-title" data-lang="proj_photo1">Фотография 1</h3>
+                </div>
+            </div>
+
+            <!-- Item 12 -->
+            <div class="gallery-item" data-category="photo">
+                <div class="gallery-img-container">
+                    <img src="./Projects/photo2.jpg" alt="Photo Project 2">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_photo">Фотография</span>
+                    <h3 class="gallery-title" data-lang="proj_photo2">Фотография 2</h3>
+                </div>
+            </div>
+
+            <!-- Item 13 -->
+            <div class="gallery-item" data-category="photo">
+                <div class="gallery-img-container">
+                    <img src="./Projects/photo3.jpg" alt="Photo Project 3">
+                </div>
+                <div class="gallery-info">
+                    <span class="gallery-category" data-lang="cat_photo">Фотография</span>
+                    <h3 class="gallery-title" data-lang="proj_photo3">Фотография 3</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-header">
+                <h2 data-lang="footer_contact">Контакти</h2>
+                <div class="footer-line"></div>
+            </div>
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="index.html" data-lang="nav_home">Начало</a>
+                    <a href="portfolio.html" data-lang="nav_portfolio">Портфолио</a>
+                    <a href="aboutme.html" data-lang="nav_about">За мен</a>
+                </div>
+                <div class="footer-info">
+                    <p><span data-lang="footer_tel">Тел</span>: 0987654321</p>
+                    <p>e-mail: b.dimitrova0511@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- FILTERING LOGIC ---
+            const buttons = document.querySelectorAll('.filter-btn');
+            const items = document.querySelectorAll('.gallery-item');
+
+            function applyFilter(filterValue) {
+                buttons.forEach(btn => btn.classList.remove('active'));
+                const targetButton = document.querySelector(`.filter-btn[data-filter="${filterValue}"]`);
+                if (targetButton) {
+                    targetButton.classList.add('active');
+                } else {
+                    filterValue = 'all';
+                    document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+                }
+
+                items.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.classList.remove('hidden');
+                        item.classList.add('animate-in');
+                    } else {
+                        item.classList.add('hidden');
+                        item.classList.remove('animate-in');
+                    }
+                });
+            }
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filterValue = button.getAttribute('data-filter');
+                    applyFilter(filterValue);
+                });
+            });
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialFilter = urlParams.get('filter');
+
+            if (initialFilter) {
+                applyFilter(initialFilter);
+            } else {
+                applyFilter('all');
+            }
+        });
+
+        // --- TRANSLATION LOGIC ---
+        const translations = {
+            bg: {
+                nav_home: "Начало",
+                nav_portfolio: "Портфолио",
+                nav_about: "За мен",
+                page_title: "Избрани Проекти",
+                page_desc: "Колекция от моята работа в областта на брандинга, илюстрацията и дигиталния дизайн.",
+                filter_all: "Всички",
+                cat_branding: "Брандинг",
+                cat_illustration: "Илюстрация",
+                cat_digital: "Дигитален",
+                cat_photo: "Фотография",
+                footer_contact: "Контакти",
+                footer_tel: "Тел",
+
+                proj_beauty: "Лого на салон за красота",
+                proj_body1: "Човешко тяло първа част",
+                proj_drink: "Дизайн на напитка",
+                proj_bakery: "Брандиране на пекарна",
+                proj_body2: "Човешко тяло втора част",
+                proj_drink2: "Брандиране на напитка с интересен фон",
+                proj_cafe: "Брандиране на кафене",
+                proj_body3: "Човешко тяло трета част",
+                proj_peach: "\"Крадецът на праскови\"",
+                proj_bird: "Брандиране вдъхновено от птицата аратинга",
+                proj_photo1: "Фотография 1",
+                proj_photo2: "Фотография 2",
+                proj_photo3: "Фотография 3"
+            },
+            en: {
+                nav_home: "Home",
+                nav_portfolio: "Portfolio",
+                nav_about: "About Me",
+                page_title: "Selected Projects",
+                page_desc: "A collection of my work in branding, illustration, and digital design.",
+                filter_all: "All",
+                cat_branding: "Branding",
+                cat_illustration: "Illustration",
+                cat_digital: "Digital",
+                cat_photo: "Photography",
+                footer_contact: "Contact",
+                footer_tel: "Tel",
+
+                proj_beauty: "Beauty Salon Logo",
+                proj_body1: "Human Body Part 1",
+                proj_drink: "Beverage Design",
+                proj_bakery: "Bakery Branding",
+                proj_body2: "Human Body Part 2",
+                proj_drink2: "Beverage Branding with Abstract Background",
+                proj_cafe: "Coffee Shop Branding",
+                proj_body3: "Human Body Part 3",
+                proj_peach: "\"The Peach Thief\"",
+                proj_bird: "Aratinga Bird Inspired Branding",
+                proj_photo1: "Photography 1",
+                proj_photo2: "Photography 2",
+                proj_photo3: "Photography 3"
+            }
+        };
+
+         const params = new URLSearchParams(window.location.search);
+        const currentLang = params.get('lang') || 'bg';
+        
+        changeLanguage(currentLang);
+
+        function updateLinks(lang) {
+            document.querySelectorAll('a').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && (href.includes('index.html') || href.includes('portfolio.html') || href.includes('aboutme.html'))) {
+                    try {
+                        const url = new URL(link.href);
+                        url.searchParams.set('lang', lang);
+                        link.href = url.toString();
+                    } catch (e) { }
+                }
+            });
+        }
+
+        function changeLanguage(lang) {
+            const elements = document.querySelectorAll('[data-lang]');
+
+            elements.forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang] && translations[lang][key]) {
+                    if (key === 'process_p1') {
+                         element.innerHTML = translations[lang][key];
+                    } else {
+                         element.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('.flag').forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.opacity = '0.7';
+            });
+
+            const activeBtn = document.getElementById('btn-' + lang);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.style.opacity = '1';
+            }
+
+            const url = new URL(window.location);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState({}, '', url);
+
+            updateLinks(lang);
+        }
+    </script>
+</body>
+</html>

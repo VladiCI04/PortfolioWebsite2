@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bojidara Designer - Начало</title>
+    <style>
+        /* --- CSS --- */
+        :root {
+            --brand-blue: #1e2a4a;
+            --brand-gold: #c4a059;
+            --brand-bg: #f4f4f4;
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--brand-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: #fff;
+            padding: 15px 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-symbol {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--brand-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-gold);
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #777;
+        }
+
+        /* Flags */
+        .flags {
+            display: flex;
+            gap: 10px;
+        }
+
+        .flag {
+            width: 50px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+
+        .flag:hover {
+             transform: scale(1.1);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: var(--brand-blue);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            list-style: none;
+        }
+
+        nav a {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--brand-gold);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: var(--brand-gold);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        /* --- HOME HERO --- */
+        .home-hero {
+            height: 80vh;
+            min-height: 600px;
+            background-image: linear-gradient(rgba(30, 42, 74, 0.8), rgba(30, 42, 74, 0.6)), url('./images/office_background.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 2px solid var(--brand-gold);
+            color: var(--brand-gold);
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--brand-gold);
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--brand-gold);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #a3823d;
+            border-color: #a3823d;
+        }
+
+        /* --- SERVICES PREVIEW --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-top-color: var(--brand-gold);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            color: var(--brand-blue);
+            margin-bottom: 20px;
+            font-family: var(--font-serif);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-serif);
+            margin-bottom: 15px;
+            color: var(--brand-blue);
+        }
+
+        /* --- RECENT WORKS BANNER --- */
+        .cta-section {
+            background: var(--brand-blue);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #f0f0f5;
+            padding: 60px 0 40px;
+            border-top: 4px solid var(--brand-gold);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .footer-links a {
+            display: block;
+            font-family: var(--font-serif);
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-gold);
+        }
+
+        .footer-info {
+            text-align: right;
+            font-family: var(--font-serif);
+        }
+
+        .footer-info p {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .footer-info {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+             <a href="index.html" class="logo-area">
+                <img src="./images/template-3.png" border="0" width="320" height="60" alt="logo">
+            </a>
+            <div class="flags">
+                <button class="flag" onclick="changeLanguage('bg')"><img src="./images/template-3_05.png" width="45" height="45" alt="Български"></button>
+                <button class="flag" onclick="changeLanguage('en')"><img src="./images/template-3_06.png" width="45" height="45" alt="English"></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html" class="active" data-lang="nav_home">Начало</a></li>
+                <li><a href="portfolio.html" data-lang="nav_portfolio">Портфолио</a></li>
+                <li><a href="aboutme.html" data-lang="nav_about">За мен</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="home-hero">
+        <div class="container hero-content">
+            <h1 data-lang="hero_title">Дизайн, който разказва истории</h1>
+            <p data-lang="hero_desc">Превръщам идеите в запомнящи се визуални преживявания чрез брандинг, илюстрация и дигитален дизайн.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="portfolio.html" class="btn btn-primary" data-lang="btn_projects">Виж Проекти</a>
+                <a href="aboutme.html" class="btn" data-lang="btn_about">За мен</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-family: var(--font-serif); font-size: 2rem; color: var(--brand-blue);" data-lang="services_title">Какво създавам</h2>
+                <div style="width: 60px; height: 2px; background: var(--brand-gold); margin: 10px auto;"></div>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                 <a href="portfolio.html?filter=branding" class="service-card">
+                    <div class="service-icon">Aa</div>
+                    <h3 data-lang="serv_branding_title">Брандинг</h3>
+                    <p data-lang="serv_branding_desc">Създаване на цялостна визуална идентичност, лога и бранд стратегии, които отличават бизнеса.</p>
+                 </a>
+                <!-- Service 2 -->
+                <a href="portfolio.html?filter=illustration" class="service-card">
+                    <div class="service-icon">✎</div>
+                    <h3 data-lang="serv_illus_title">Илюстрация</h3>
+                    <p data-lang="serv_illus_desc">Уникални ръчни и дигитални илюстрации за книги, опаковки и редакционни материали.</p>
+                </a>
+                <!-- Service 3 -->
+                 <a href="portfolio.html?filter=digital" class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3 data-lang="serv_web_title">Уеб Дизайн</h3>
+                    <p data-lang="serv_web_desc">Модерен и функционален дизайн на уебсайтове с фокус върху потребителското преживяване.</p>
+                </a>
+                <!-- Service 4 -->
+                 <a href="portfolio.html?filter=photo" class="service-card">
+                    <div class="service-icon">📷</div>
+                    <h3 data-lang="serv_photo_title">Фотография</h3>
+                    <p data-lang="serv_photo_desc">Професионална фотография на спиращи дъха пейзажи.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-lang="cta_title">Готови ли сте за следващия си проект?</h2>
+            <p style="margin-bottom: 30px; opacity: 0.8;" data-lang="cta_desc">Нека обсъдим как можем да реализираме вашата визия.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="index.html" data-lang="nav_home">Начало</a>
+                    <a href="portfolio.html" data-lang="nav_portfolio">Портфолио</a>
+                    <a href="about.html" data-lang="nav_about">За мен</a>
+                </div>
+                <div class="footer-info">
+                    <p><span data-lang="footer_tel">Тел</span>: 0987654321</p>
+                    <p>e-mail: b.dimitrova0511@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Translation Script -->
+    <script>
+        const translations = {
+            bg: {
+                nav_home: "Начало",
+                nav_portfolio: "Портфолио",
+                nav_about: "За мен",
+                hero_title: "Дизайн, който разказва истории",
+                hero_desc: "Превръщам идеите в запомнящи се визуални преживявания чрез брандинг, илюстрация и дигитален дизайн.",
+                btn_projects: "Виж Проекти",
+                btn_about: "За мен",
+                services_title: "Какво създавам",
+                serv_branding_title: "Брандинг",
+                serv_branding_desc: "Създаване на цялостна визуална идентичност, лога и бранд стратегии, които отличават бизнеса.",
+                serv_illus_title: "Илюстрация",
+                serv_illus_desc: "Уникални ръчни и дигитални илюстрации за книги, опаковки и редакционни материали.",
+                serv_web_title: "Уеб Дизайн",
+                serv_web_desc: "Модерен и функционален дизайн на уебсайтове с фокус върху потребителското преживяване.",
+                serv_photo_title: "Фотография",
+                serv_photo_desc: "Професионална фотография на спиращи дъха пейзажи.",
+                cta_title: "Готови ли сте за следващия си проект?",
+                cta_desc: "Нека обсъдим как можем да реализираме вашата визия.",
+                footer_tel: "Тел"
+            },
+            en: {
+                nav_home: "Home",
+                nav_portfolio: "Portfolio",
+                nav_about: "About Me",
+                hero_title: "Design That Tells Stories",
+                hero_desc: "Turning ideas into memorable visual experiences through branding, illustration, and digital design.",
+                btn_projects: "View Projects",
+                btn_about: "About Me",
+                services_title: "What I Create",
+                serv_branding_title: "Branding",
+                serv_branding_desc: "Creating complete visual identity, logos, and brand strategies that distinguish your business.",
+                serv_illus_title: "Illustration",
+                serv_illus_desc: "Unique hand-drawn and digital illustrations for books, packaging, and editorial materials.",
+                serv_web_title: "Web Design",
+                serv_web_desc: "Modern and functional website design focused on user experience.",
+                serv_photo_title: "Photography",
+                serv_photo_desc: "Professional photography of breathtaking landscapes.",
+                cta_title: "Ready for your next project?",
+                cta_desc: "Let's discuss how we can realize your vision.",
+                footer_tel: "Tel"
+            }
+        };
+
+         const params = new URLSearchParams(window.location.search);
+        const currentLang = params.get('lang') || 'bg';
+        
+        changeLanguage(currentLang);
+
+        function updateLinks(lang) {
+            document.querySelectorAll('a').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && (href.includes('index.html') || href.includes('portfolio.html') || href.includes('aboutme.html'))) {
+                    try {
+                        const url = new URL(link.href);
+                        url.searchParams.set('lang', lang);
+                        link.href = url.toString();
+                    } catch (e) { }
+                }
+            });
+        }
+
+        function changeLanguage(lang) {
+            const elements = document.querySelectorAll('[data-lang]');
+            
+            elements.forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang] && translations[lang][key]) {
+                    if (key === 'process_p1') {
+                         element.innerHTML = translations[lang][key];
+                    } else {
+                         element.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('.flag').forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.opacity = '0.7';
+            });
+
+            const activeBtn = document.getElementById('btn-' + lang);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.style.opacity = '1';
+            }
+
+            const url = new URL(window.location);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState({}, '', url);
+
+            updateLinks(lang);
+        }
+    </script>
+</body>
+</html>
